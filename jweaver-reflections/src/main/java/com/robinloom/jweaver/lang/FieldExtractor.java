@@ -18,6 +18,7 @@ package com.robinloom.jweaver.lang;
 
 import com.robinloom.jweaver.annotation.WeaveIgnore;
 import com.robinloom.jweaver.ast.ReflectiveAST;
+import org.jspecify.annotations.NullMarked;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -46,6 +47,7 @@ import java.util.Set;
  * This class is thread-safe and intended to be reused across multiple
  * traversal operations.
  */
+@NullMarked
 public final class FieldExtractor {
 
     private static final ClassValue<List<Field>> CACHE = new ClassValue<>() {

@@ -18,7 +18,6 @@ package com.robinloom.jweaver.dictionary.java.io;
 
 import com.robinloom.jweaver.TypeWeaver;
 import com.robinloom.jweaver.WeavingContext;
-import org.jspecify.annotations.NonNull;
 
 import java.io.ByteArrayOutputStream;
 
@@ -30,7 +29,7 @@ public class ByteArrayOutputStreamWeaver extends TypeWeaver {
     }
 
     @Override
-    public String weave(@NonNull Object object, WeavingContext context) {
+    public String weave(Object object, WeavingContext context) {
         ByteArrayOutputStream out = (ByteArrayOutputStream) object;
         return "ByteArrayOutputStream[size=" + out.size() + "]";
     }

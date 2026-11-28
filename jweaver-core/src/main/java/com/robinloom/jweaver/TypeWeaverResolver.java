@@ -16,6 +16,9 @@
  */
 package com.robinloom.jweaver;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * Resolves a {@link TypeWeaver} for a given type.
  * <p>
@@ -29,6 +32,7 @@ package com.robinloom.jweaver;
  * Implementations typically maintain a registry of known {@link TypeWeaver}s
  * and select the most suitable one based on the given class.
  */
+@NullMarked
 public interface TypeWeaverResolver {
 
     /**
@@ -37,5 +41,5 @@ public interface TypeWeaverResolver {
      * @param clazz the type to resolve
      * @return a matching {@code TypeWeaver}, or {@code null} if none is applicable
      */
-    TypeWeaver resolve(Class<?> clazz);
+    @Nullable TypeWeaver resolve(Class<?> clazz);
 }

@@ -4,6 +4,8 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigInteger;
 import java.security.PrivateKey;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -170,5 +172,14 @@ class JWeaverTest {
         assertTrue(output.length() < 100_000,
                 "Node limit must bound shared sub-graphs, was " + output.length() + " chars");
         assertTrue(output.contains("[...]"), "Cut-off objects must be marked");
+    }
+
+    @Test
+    void testMapWithNullKeyIsRendered() {
+        Map<String, String> map = new LinkedHashMap<>();
+        map.put(null, "v");
+        map.put("k", "w");
+
+        assertEquals("Map[2][null=\"v\", \"k\"=\"w\"]", JWeaver.weave(map));
     }
 }

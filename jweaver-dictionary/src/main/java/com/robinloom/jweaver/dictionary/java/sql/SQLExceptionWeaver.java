@@ -19,7 +19,6 @@ package com.robinloom.jweaver.dictionary.java.sql;
 import com.robinloom.jweaver.TypeWeaver;
 import com.robinloom.jweaver.WeavingContext;
 import com.robinloom.jweaver.dictionary.java.lang.ThrowableWeaver;
-import org.jspecify.annotations.NonNull;
 
 import java.sql.SQLException;
 
@@ -47,7 +46,7 @@ public class SQLExceptionWeaver extends TypeWeaver {
     }
 
     @Override
-    public String weave(@NonNull Object object, WeavingContext ctx) {
+    public String weave(Object object, WeavingContext ctx) {
         SQLException e = (SQLException) object;
         String base = throwableWeaver.weave(object, ctx);
 

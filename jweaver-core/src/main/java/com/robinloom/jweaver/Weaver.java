@@ -16,7 +16,7 @@
  */
 package com.robinloom.jweaver;
 
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * Defines a strategy for converting an object into a string representation.
@@ -33,6 +33,7 @@ import org.jspecify.annotations.NonNull;
  * Nested values should be delegated back to the provided {@link WeavingContext}
  * to ensure consistent processing.
  */
+@NullMarked
 public interface Weaver {
 
     /**
@@ -42,4 +43,4 @@ public interface Weaver {
      * @param ctx the current weaving context
      * @return a human-readable representation of the object
      */
-    String weave(@NonNull Object object, WeavingContext ctx);}
+    String weave(Object object, WeavingContext ctx);}

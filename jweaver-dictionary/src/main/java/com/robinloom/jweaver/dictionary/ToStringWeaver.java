@@ -18,7 +18,6 @@ package com.robinloom.jweaver.dictionary;
 
 import com.robinloom.jweaver.TypeWeaver;
 import com.robinloom.jweaver.WeavingContext;
-import org.jspecify.annotations.NonNull;
 
 class ToStringWeaver extends TypeWeaver {
 
@@ -28,7 +27,7 @@ class ToStringWeaver extends TypeWeaver {
     }
 
     @Override
-    public String weave(@NonNull Object object, WeavingContext ctx) {
+    public String weave(Object object, WeavingContext ctx) {
         return object.toString();
     }
 }

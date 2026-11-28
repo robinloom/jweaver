@@ -1,5 +1,6 @@
 package com.robinloom.jweaver.lang;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.io.InputStream;
@@ -40,6 +41,7 @@ import java.util.stream.Stream;
  * <p>This policy is intentionally conservative and may evolve over time as new
  * edge cases are discovered.</p>
  */
+@NullMarked
 public final class ExpansionPolicy {
 
     private static final ClassValue<Boolean> CACHE = new ClassValue<>() {

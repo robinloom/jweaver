@@ -18,6 +18,7 @@ package com.robinloom.jweaver;
 
 import com.robinloom.jweaver.inline.InlineWeaver;
 import com.robinloom.jweaver.tree.TreeWeaver;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * Default implementation of {@link ReflectionWeaverResolver}.
@@ -33,6 +34,7 @@ import com.robinloom.jweaver.tree.TreeWeaver;
  * <p>
  * This class follows a singleton pattern and is intended to be reused.
  */
+@NullMarked
 public class ModeDispatcher implements ReflectionWeaverResolver {
 
     private static class Holder {

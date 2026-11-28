@@ -18,7 +18,6 @@ package com.robinloom.jweaver.dictionary.java.lang;
 
 import com.robinloom.jweaver.TypeWeaver;
 import com.robinloom.jweaver.WeavingContext;
-import org.jspecify.annotations.NonNull;
 
 /**
  * {@link TypeWeaver} for {@link CharSequence}.
@@ -41,7 +40,7 @@ public class StringWeaver extends TypeWeaver {
     }
 
     @Override
-    public String weave(@NonNull Object value, WeavingContext ctx) {
+    public String weave(Object value, WeavingContext ctx) {
         CharSequence s = value instanceof CharSequence cs ? cs : value.toString();
 
         if (ctx.isRoot()) {

@@ -18,6 +18,7 @@ package com.robinloom.jweaver.logging;
 
 import com.robinloom.jweaver.JWeaver;
 import com.robinloom.jweaver.Mode;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.Marker;
 
@@ -36,7 +37,7 @@ public class JWeaverLogger implements Logger {
         this.mode = mode;
     }
 
-    private Object transform(Object arg) {
+    private @Nullable Object transform(@Nullable Object arg) {
         return switch (arg) {
             case null -> null;
             case String s -> s;
@@ -45,10 +46,10 @@ public class JWeaverLogger implements Logger {
         };
     }
 
-    private Object[] transform(Object[] args) {
+    private @Nullable Object @Nullable [] transform(@Nullable Object @Nullable [] args) {
         if (args == null) return null;
 
-        Object[] result = new Object[args.length];
+        @Nullable Object[] result = new Object[args.length];
         for (int i = 0; i < args.length; i++) {
             result[i] = transform(args[i]);
         }

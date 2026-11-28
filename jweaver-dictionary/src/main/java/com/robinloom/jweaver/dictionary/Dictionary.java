@@ -42,6 +42,7 @@ import com.robinloom.jweaver.dictionary.java.util.TimeZoneWeaver;
 import com.robinloom.jweaver.dictionary.java.util.UUIDWeaver;
 import com.robinloom.jweaver.dictionary.java.util.concurrent.CyclicBarrierWeaver;
 import com.robinloom.jweaver.lang.ExpansionPolicy;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -82,12 +83,12 @@ public class Dictionary implements TypeWeaverResolver {
     private static final List<TypeWeaver> RENDERERS = new CopyOnWriteArrayList<>();
     private static final ToStringWeaver FALLBACK = new ToStringWeaver();
 
-    private static volatile ClassValue<TypeWeaver> CACHE = newCache();
+    private static volatile ClassValue<@Nullable TypeWeaver> CACHE = newCache();
 
-    private static ClassValue<TypeWeaver> newCache() {
+    private static ClassValue<@Nullable TypeWeaver> newCache() {
         return new ClassValue<>() {
             @Override
-            protected TypeWeaver computeValue(Class<?> clazz) {
+            protected @Nullable TypeWeaver computeValue(Class<?> clazz) {
                 return find(clazz);
             }
         };
@@ -166,11 +167,11 @@ public class Dictionary implements TypeWeaverResolver {
      * @return a matching {@link TypeWeaver}, or {@code null} if none is applicable
      */
     @Override
-    public TypeWeaver resolve(Class<?> clazz) {
+    public @Nullable TypeWeaver resolve(Class<?> clazz) {
         return CACHE.get(clazz);
     }
 
-    private static TypeWeaver find(Class<?> clazz) {
+    private static @Nullable TypeWeaver find(Class<?> clazz) {
         TypeWeaver best = findBest(clazz);
         if (best != null) {
             return best;
@@ -183,7 +184,7 @@ public class Dictionary implements TypeWeaverResolver {
         return null;
     }
 
-    private static TypeWeaver findBest(Class<?> clazz) {
+    private static @Nullable TypeWeaver findBest(Class<?> clazz) {
         TypeWeaver best = null;
 
         for (TypeWeaver weaver : RENDERERS) {

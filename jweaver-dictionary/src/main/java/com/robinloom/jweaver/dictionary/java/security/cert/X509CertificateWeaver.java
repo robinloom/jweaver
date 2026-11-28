@@ -18,7 +18,6 @@ package com.robinloom.jweaver.dictionary.java.security.cert;
 
 import com.robinloom.jweaver.TypeWeaver;
 import com.robinloom.jweaver.WeavingContext;
-import org.jspecify.annotations.NonNull;
 
 import javax.naming.ldap.LdapName;
 import javax.naming.ldap.Rdn;
@@ -34,7 +33,7 @@ public class X509CertificateWeaver extends TypeWeaver {
     }
 
     @Override
-    public String weave(@NonNull Object object, WeavingContext context) {
+    public String weave(Object object, WeavingContext context) {
         X509Certificate cert = (X509Certificate) object;
 
         String subject = formatSubject(cert.getSubjectX500Principal());

@@ -16,6 +16,8 @@
  */
 package com.robinloom.jweaver;
 
+import org.jspecify.annotations.NullMarked;
+
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Set;
@@ -52,6 +54,7 @@ import java.util.Set;
  * This class is stateful and intended for use within a single traversal.
  * It must be {@link #reset() reset} before reuse.
  */
+@NullMarked
 public final class TraversalContext {
 
     private final Set<Object> visited = Collections.newSetFromMap(new IdentityHashMap<>());

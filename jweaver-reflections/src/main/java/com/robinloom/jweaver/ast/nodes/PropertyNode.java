@@ -17,7 +17,6 @@
 package com.robinloom.jweaver.ast.nodes;
 
 import com.robinloom.jweaver.TypeWeaver;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -29,13 +28,12 @@ import org.jspecify.annotations.Nullable;
  * <p>
  * Property nodes do not have children.
  */
-@NullMarked
 public final class PropertyNode extends ReflectiveNode {
 
     @Nullable private final String fieldName;
     private final String value;
 
-    public PropertyNode(String fieldName, String value) {
+    public PropertyNode(@Nullable String fieldName, String value) {
         this.fieldName = fieldName;
         this.value = value;
     }

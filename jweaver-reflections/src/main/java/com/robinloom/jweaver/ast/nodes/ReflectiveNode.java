@@ -17,6 +17,7 @@
 package com.robinloom.jweaver.ast.nodes;
 
 import com.robinloom.jweaver.ast.ReflectiveAST;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,20 +42,20 @@ import java.util.List;
  */
 public sealed abstract class ReflectiveNode permits ObjectNode, PropertyNode, SequenceNode, MapEntryNode {
 
-    protected ReflectiveNode parent;
+    protected @Nullable ReflectiveNode parent;
     protected List<ReflectiveNode> children = new ArrayList<>();
-    protected Integer index;
+    protected @Nullable Integer index;
 
     public void addChild(ReflectiveNode child) {
         child.parent = this;
         children.add(child);
     }
 
-    public Integer getIndex() {
+    public @Nullable Integer getIndex() {
         return index;
     }
 
-    public void setIndex(Integer index) {
+    public void setIndex(@Nullable Integer index) {
         this.index = index;
     }
 

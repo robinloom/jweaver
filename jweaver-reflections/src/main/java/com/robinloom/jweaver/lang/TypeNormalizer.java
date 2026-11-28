@@ -1,7 +1,10 @@
 package com.robinloom.jweaver.lang;
 
+import org.jspecify.annotations.NullMarked;
+
 import java.util.*;
 
+@NullMarked
 public final class TypeNormalizer {
 
     private TypeNormalizer() {}

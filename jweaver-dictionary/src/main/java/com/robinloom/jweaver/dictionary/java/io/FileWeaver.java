@@ -18,7 +18,6 @@ package com.robinloom.jweaver.dictionary.java.io;
 
 import com.robinloom.jweaver.TypeWeaver;
 import com.robinloom.jweaver.WeavingContext;
-import org.jspecify.annotations.NonNull;
 
 import java.io.File;
 
@@ -30,7 +29,7 @@ public class FileWeaver extends TypeWeaver {
     }
 
     @Override
-    public String weave(@NonNull Object object, WeavingContext ctx) {
+    public String weave(Object object, WeavingContext ctx) {
         File file = (File) object;
 
         StringBuilder sb = new StringBuilder("File[");

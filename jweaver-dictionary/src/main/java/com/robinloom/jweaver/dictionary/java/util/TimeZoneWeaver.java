@@ -18,7 +18,6 @@ package com.robinloom.jweaver.dictionary.java.util;
 
 import com.robinloom.jweaver.TypeWeaver;
 import com.robinloom.jweaver.WeavingContext;
-import org.jspecify.annotations.NonNull;
 
 import java.util.TimeZone;
 
@@ -30,7 +29,7 @@ public class TimeZoneWeaver extends TypeWeaver {
     }
 
     @Override
-    public String weave(@NonNull Object object, WeavingContext ctx) {
+    public String weave(Object object, WeavingContext ctx) {
         TimeZone zone = (TimeZone) object;
 
         return "TimeZone[" + "id=" + zone.getID() + ", " +

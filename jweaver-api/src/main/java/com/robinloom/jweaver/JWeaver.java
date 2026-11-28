@@ -17,6 +17,7 @@
 package com.robinloom.jweaver;
 
 import com.robinloom.jweaver.dictionary.Dictionary;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * Central entry point of the JWeaver API.
@@ -40,6 +41,7 @@ import com.robinloom.jweaver.dictionary.Dictionary;
  *
  * @see Mode
  */
+@NullMarked
 public final class JWeaver {
 
     private static volatile Mode DEFAULT_MODE = Mode.INLINE;

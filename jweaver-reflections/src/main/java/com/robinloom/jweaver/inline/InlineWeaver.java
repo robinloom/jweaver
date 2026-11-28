@@ -20,7 +20,6 @@ import com.robinloom.jweaver.Weaver;
 import com.robinloom.jweaver.WeavingContext;
 import com.robinloom.jweaver.ast.*;
 import com.robinloom.jweaver.ast.nodes.*;
-import org.jspecify.annotations.NonNull;
 
 /**
  * {@link Weaver} implementation producing a compact, single-line representation
@@ -45,7 +44,6 @@ import org.jspecify.annotations.NonNull;
 public class InlineWeaver implements Weaver {
 
     private final ReflectiveAST ast = new ReflectiveAST();
-    private StringBuilder sb;
 
     public InlineWeaver() {}
 
@@ -57,16 +55,16 @@ public class InlineWeaver implements Weaver {
      * @return a concise, human-readable string representation
      */
     @Override
-    public String weave(@NonNull Object object, WeavingContext ctx) {
+    public String weave(Object object, WeavingContext ctx) {
         ReflectiveNode root = ast.build(object, ctx);
 
-        sb = new StringBuilder();
-        traverseDepthFirst(root);
+        StringBuilder sb = new StringBuilder();
+        traverseDepthFirst(root, sb);
 
         return sb.toString();
     }
 
-    private void traverseDepthFirst(ReflectiveNode node) {
+    private void traverseDepthFirst(ReflectiveNode node, StringBuilder sb) {
         sb.append(node);
 
         if (node instanceof MapEntryNode) {
@@ -78,7 +76,7 @@ public class InlineWeaver implements Weaver {
         }
 
         for (ReflectiveNode child : node.getChildren()) {
-            traverseDepthFirst(child);
+            traverseDepthFirst(child, sb);
         }
 
         if (node.hasChildren() && !(node instanceof MapEntryNode)) {

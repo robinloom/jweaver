@@ -16,7 +16,6 @@
  */
 package com.robinloom.jweaver.ast.nodes;
 
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -29,7 +28,6 @@ import org.jspecify.annotations.Nullable;
  * The node retains the object's type and an optional field name if it is
  * nested within another object.
  */
-@NullMarked
 public final class ObjectNode extends ReflectiveNode {
 
     @Nullable private final String fieldName;

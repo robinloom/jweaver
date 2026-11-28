@@ -16,8 +16,11 @@
  */
 package com.robinloom.jweaver.lang;
 
+import org.jspecify.annotations.NullMarked;
+
 import java.lang.annotation.Annotation;
 
+@NullMarked
 final class KotlinSupport {
 
     private static final String KOTLIN_METADATA = "kotlin.Metadata";

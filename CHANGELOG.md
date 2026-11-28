@@ -9,6 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- All packages are now `@NullMarked` (JSpecify); nullable returns and parameters
+  such as `TypeWeaverResolver.resolve` and `WeavingContext.weaveIfKnownType` are
+  annotated with `@Nullable`
 - Weaving stops expanding after 1000 objects and collections, so shared
   sub-graphs can no longer produce huge output; cut-off objects show `Type[...]`
 - Objects cut off by the depth limit are now marked, e.g. `next=Node[...]`,
@@ -18,6 +21,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   longer flood logs
 - Lowered the minimum supported Java version from 25 to **21**. The code is
   compiled with `--release 21` and CI now tests against Java 21 and 25
+
+### Fixed
+- Maps containing a `null` key are rendered instead of failing with `[?]`/`[error]`
 
 ## [4.2] - 2026-11-08
 

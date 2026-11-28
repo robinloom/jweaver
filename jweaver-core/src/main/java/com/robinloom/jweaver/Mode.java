@@ -16,6 +16,8 @@
  */
 package com.robinloom.jweaver;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Defines the available output modes for JWeaver.
  * <p>
@@ -28,6 +30,7 @@ package com.robinloom.jweaver;
  * to be simple, descriptive presets rather than a configurable matrix
  * of options.
  */
+@NullMarked
 public enum Mode {
 
     /**

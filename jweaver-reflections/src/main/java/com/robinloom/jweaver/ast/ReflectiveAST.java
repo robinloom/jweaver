@@ -26,6 +26,7 @@ import com.robinloom.jweaver.lang.ExpansionPolicy;
 import com.robinloom.jweaver.lang.FieldExtractor;
 import com.robinloom.jweaver.lang.TypeNormalizer;
 import com.robinloom.jweaver.util.SensitivityDetection;
+import org.jspecify.annotations.Nullable;
 
 import java.lang.reflect.Array;
 import java.lang.reflect.Field;
@@ -75,7 +76,6 @@ public class ReflectiveAST {
 
     private final ASTOptions options;
     private final FieldExtractor fieldExtractor = new FieldExtractor();
-    private TraversalContext traversalContext;
 
     public ReflectiveAST() {
         this.options = ASTOptions.defaultOptions();
@@ -98,7 +98,6 @@ public class ReflectiveAST {
                 return new PropertyNode("root", "null");
             }
 
-            traversalContext = ctx.traversal(options.getMaxDepth());
             return toNode(object.getClass().getSimpleName(), object, ctx);
 
         } catch (Throwable t) {
@@ -106,7 +105,7 @@ public class ReflectiveAST {
         }
     }
 
-    private ReflectiveNode toNode(String name, Object value, WeavingContext ctx) {
+    private ReflectiveNode toNode(@Nullable String name, Object value, WeavingContext ctx) {
         if (value == null) {
             return new PropertyNode(name, "null");
         }
@@ -155,8 +154,8 @@ public class ReflectiveAST {
     }
 
     private ReflectiveNode object(ReflectiveNode root, Object object, WeavingContext ctx) {
-        if (!traversalContext.enter(object)) {
-            markIfLimited(root, object);
+        if (!traversal(ctx).enter(object)) {
+            markIfLimited(root, object, ctx);
             return root;
         }
 
@@ -191,13 +190,13 @@ public class ReflectiveAST {
                 }
             }
         } finally {
-            traversalContext.exit(object);
+            traversal(ctx).exit(object);
         }
 
         return root;
     }
 
-    private ReflectiveNode collection(String fieldName, Collection<?> collection, WeavingContext ctx) {
+    private ReflectiveNode collection(@Nullable String fieldName, Collection<?> collection, WeavingContext ctx) {
         Class<?> displayType = TypeNormalizer.normalize(collection.getClass());
 
         if (DeterministicOrder.isUnordered(collection)) {
@@ -207,7 +206,7 @@ public class ReflectiveAST {
         return sequence(fieldName, collection, collection.size(), displayType, ctx);
     }
 
-    private ReflectiveNode array(String fieldName, Object array, WeavingContext ctx) {
+    private ReflectiveNode array(@Nullable String fieldName, Object array, WeavingContext ctx) {
         int length = Array.getLength(array);
 
         List<Object> listView = new ArrayList<>(length);
@@ -218,7 +217,7 @@ public class ReflectiveAST {
         return sequence(fieldName, listView, length, TypeNormalizer.normalize(array.getClass()), ctx);
     }
 
-    private ReflectiveNode map(String fieldName, Map<?, ?> map, WeavingContext ctx) {
+    private ReflectiveNode map(@Nullable String fieldName, Map<?, ?> map, WeavingContext ctx) {
         Class<?> displayType = TypeNormalizer.normalize(map.getClass());
 
         if (DeterministicOrder.isUnordered(map)) {
@@ -231,13 +230,14 @@ public class ReflectiveAST {
 
     private ReflectiveNode mapEntry(Map.Entry<?, ?> entry, WeavingContext ctx) {
         String key;
+        Object rawKey = entry.getKey();
         Object value = entry.getValue();
 
-        String knownKey = ctx.weaveIfKnownType(entry.getKey());
-        if (knownKey != null) {
-            key = knownKey;
+        if (rawKey == null) {
+            key = "null";
         } else {
-            key = entry.getKey().toString();
+            String knownKey = ctx.weaveIfKnownType(rawKey);
+            key = knownKey != null ? knownKey : rawKey.toString();
         }
 
         if (value == null) {
@@ -256,25 +256,25 @@ public class ReflectiveAST {
         return node;
     }
 
-    private ReflectiveNode sequence(String fieldName, Iterable<?> iterable, int size,
+    private ReflectiveNode sequence(@Nullable String fieldName, Iterable<?> iterable, int size,
                                     Class<?> displayType, WeavingContext ctx) {
 
         ReflectiveNode root = new SequenceNode(fieldName, displayType, size);
 
-        if (!traversalContext.enter(iterable)) {
+        if (!traversal(ctx).enter(iterable)) {
             return root;
         }
 
         try {
             addItems(root, iterable, size, ctx);
         } finally {
-            traversalContext.exit(iterable);
+            traversal(ctx).exit(iterable);
         }
 
         return root;
     }
 
-    private ReflectiveNode unorderedSequence(String fieldName, Iterable<?> iterable,
+    private ReflectiveNode unorderedSequence(@Nullable String fieldName, Iterable<?> iterable,
                                              Function<Object, Object> sortKey,
                                              Class<?> displayType, WeavingContext ctx) {
         List<Object> items = new ArrayList<>();
@@ -282,7 +282,7 @@ public class ReflectiveAST {
 
         ReflectiveNode root = new SequenceNode(fieldName, displayType, items.size());
 
-        if (!traversalContext.enter(iterable)) {
+        if (!traversal(ctx).enter(iterable)) {
             return root;
         }
 
@@ -291,7 +291,7 @@ public class ReflectiveAST {
 
             addItems(root, items, items.size(), ctx);
         } finally {
-            traversalContext.exit(iterable);
+            traversal(ctx).exit(iterable);
         }
 
         return root;
@@ -314,7 +314,7 @@ public class ReflectiveAST {
         }
     }
 
-    private void sequenceItem(ReflectiveNode root, Object item, Integer index, WeavingContext ctx) {
+    private void sequenceItem(ReflectiveNode root, @Nullable Object item, @Nullable Integer index, WeavingContext ctx) {
         if (item == null) {
             ReflectiveNode node = new PropertyNode("null");
             node.setIndex(index);
@@ -329,8 +329,12 @@ public class ReflectiveAST {
         root.addChild(node);
     }
 
-    private void markIfLimited(ReflectiveNode root, Object object) {
-        if (!traversalContext.isLimitReached() || !(root instanceof ObjectNode node)) {
+    private TraversalContext traversal(WeavingContext ctx) {
+        return ctx.traversal(options.getMaxDepth());
+    }
+
+    private void markIfLimited(ReflectiveNode root, Object object, WeavingContext ctx) {
+        if (!traversal(ctx).isLimitReached() || !(root instanceof ObjectNode node)) {
             return;
         }
         if (fieldExtractor.hasFields(object.getClass())) {

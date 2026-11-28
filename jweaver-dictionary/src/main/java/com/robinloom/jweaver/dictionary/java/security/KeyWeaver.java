@@ -18,7 +18,7 @@ package com.robinloom.jweaver.dictionary.java.security;
 
 import com.robinloom.jweaver.TypeWeaver;
 import com.robinloom.jweaver.WeavingContext;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.security.*;
 import java.security.interfaces.DSAKey;
@@ -38,7 +38,7 @@ public class KeyWeaver extends TypeWeaver {
     }
 
     @Override
-    public String weave(@NonNull Object object, WeavingContext ctx) {
+    public String weave(Object object, WeavingContext ctx) {
         Key key = (Key) object;
 
         String type = typeOf(key);
@@ -105,7 +105,7 @@ public class KeyWeaver extends TypeWeaver {
         return key.getParams().getP().bitLength() + " bits";
     }
 
-    private String fingerprint(Key key) {
+    private @Nullable String fingerprint(Key key) {
         try {
             byte[] encoded = key.getEncoded();
             if (encoded == null) {
@@ -132,7 +132,7 @@ public class KeyWeaver extends TypeWeaver {
         return sb.toString();
     }
 
-    private String safe(String value) {
+    private String safe(@Nullable String value) {
         return value != null ? value : "?";
     }
 }

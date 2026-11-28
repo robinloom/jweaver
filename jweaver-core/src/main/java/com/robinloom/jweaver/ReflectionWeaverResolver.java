@@ -16,6 +16,8 @@
  */
 package com.robinloom.jweaver;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Resolves a {@link Weaver} implementation for a given {@link Mode}.
  * <p>
@@ -29,6 +31,7 @@ package com.robinloom.jweaver;
  * Implementations are expected to be lightweight and may return new or shared
  * {@link Weaver} instances.
  */
+@NullMarked
 public interface ReflectionWeaverResolver {
 
     /**

@@ -16,6 +16,9 @@
  */
 package com.robinloom.jweaver;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
@@ -42,6 +45,7 @@ import java.util.concurrent.atomic.AtomicReference;
  * weaving operation, even when a {@link TypeWeaver} calls back into
  * {@link #weave(Object)} for nested values.
  */
+@NullMarked
 public final class WeavingContext {
 
     private final Mode mode;
@@ -121,7 +125,7 @@ public final class WeavingContext {
      * @return the rendered representation, or {@code null} if no {@link TypeWeaver}
      *         is registered for the value's type
      */
-    public String weaveIfKnownType(Object value) {
+    public @Nullable String weaveIfKnownType(Object value) {
         TypeWeaver typeWeaver = typeWeaverResolver.resolve(value.getClass());
         return typeWeaver != null ? typeWeaver.weave(value, childContext()) : null;
     }

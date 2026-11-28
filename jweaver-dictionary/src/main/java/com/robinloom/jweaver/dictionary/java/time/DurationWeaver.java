@@ -18,7 +18,6 @@ package com.robinloom.jweaver.dictionary.java.time;
 
 import com.robinloom.jweaver.TypeWeaver;
 import com.robinloom.jweaver.WeavingContext;
-import org.jspecify.annotations.NonNull;
 
 import java.time.Duration;
 
@@ -30,7 +29,7 @@ public class DurationWeaver extends TypeWeaver {
     }
 
     @Override
-    public String weave(@NonNull Object object, WeavingContext ctx) {
+    public String weave(Object object, WeavingContext ctx) {
         Duration duration = (Duration) object;
         long seconds = duration.getSeconds();
 

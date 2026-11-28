@@ -1,5 +1,7 @@
 package com.robinloom.jweaver.lang;
 
+import org.jspecify.annotations.NullMarked;
+
 import java.util.Currency;
 import java.util.Locale;
 import java.util.UUID;
@@ -25,6 +27,7 @@ import java.util.UUID;
  * <p>This classification is heuristic and may evolve as additional value-like
  * types are identified.</p>
  */
+@NullMarked
 public final class ValueTypes {
 
     /**

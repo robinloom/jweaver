@@ -20,7 +20,6 @@ import com.robinloom.jweaver.Weaver;
 import com.robinloom.jweaver.WeavingContext;
 import com.robinloom.jweaver.ast.*;
 import com.robinloom.jweaver.ast.nodes.*;
-import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -63,7 +62,7 @@ public class TreeWeaver implements Weaver {
      * @return a multi-line, structured representation of the object
      */
     @Override
-    public String weave(@NonNull Object object, WeavingContext ctx) {
+    public String weave(Object object, WeavingContext ctx) {
         ReflectiveNode tree = ast.build(object, ctx);
 
         List<Boolean> siblingsAtCurrentLevel = new ArrayList<>();

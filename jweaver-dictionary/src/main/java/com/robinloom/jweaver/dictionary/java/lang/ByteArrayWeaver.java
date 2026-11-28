@@ -18,7 +18,6 @@ package com.robinloom.jweaver.dictionary.java.lang;
 
 import com.robinloom.jweaver.TypeWeaver;
 import com.robinloom.jweaver.WeavingContext;
-import org.jspecify.annotations.NonNull;
 
 import java.util.HexFormat;
 
@@ -32,7 +31,7 @@ public class ByteArrayWeaver extends TypeWeaver {
     }
 
     @Override
-    public String weave(@NonNull Object object, WeavingContext ctx) {
+    public String weave(Object object, WeavingContext ctx) {
         byte[] bytes = (byte[]) object;
 
         if (bytes.length == 0) {

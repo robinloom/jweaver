@@ -16,7 +16,6 @@
  */
 package com.robinloom.jweaver.ast.nodes;
 
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -28,7 +27,6 @@ import org.jspecify.annotations.Nullable;
  * Each child node may carry an index indicating its position within the sequence.
  * The node also retains the collection type and optional size information.
  */
-@NullMarked
 public final class SequenceNode extends ReflectiveNode {
 
     @Nullable private final String fieldName;

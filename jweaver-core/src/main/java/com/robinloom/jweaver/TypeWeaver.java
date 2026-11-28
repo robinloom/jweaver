@@ -16,6 +16,8 @@
  */
 package com.robinloom.jweaver;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Specialized {@link Weaver} for handling specific types.
  * <p>
@@ -31,6 +33,7 @@ package com.robinloom.jweaver;
  * When a {@code TypeWeaver} is available for a given value, it takes precedence
  * over general-purpose {@link Weaver} implementations.
  */
+@NullMarked
 public abstract class TypeWeaver implements Weaver {
 
     /**
