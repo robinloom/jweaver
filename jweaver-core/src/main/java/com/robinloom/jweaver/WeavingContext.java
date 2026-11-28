@@ -52,7 +52,7 @@ public final class WeavingContext {
     private final TypeWeaverResolver typeWeaverResolver;
     private final ReflectionWeaverResolver reflectionWeaverResolver;
     private final boolean isRoot;
-    private final AtomicReference<TraversalContext> traversal;
+    private final AtomicReference<@Nullable TraversalContext> traversal;
 
     public WeavingContext(Mode mode,
                           TypeWeaverResolver typeWeaverResolver,
@@ -65,7 +65,7 @@ public final class WeavingContext {
                            TypeWeaverResolver typeWeaverResolver,
                            ReflectionWeaverResolver reflectionWeaverResolver,
                            boolean isRoot,
-                           AtomicReference<TraversalContext> traversal) {
+                           AtomicReference<@Nullable TraversalContext> traversal) {
         this.mode = mode;
         this.typeWeaverResolver = typeWeaverResolver;
         this.reflectionWeaverResolver = reflectionWeaverResolver;
@@ -98,7 +98,7 @@ public final class WeavingContext {
      * @param value the value to weave (may be {@code null})
      * @return a human-readable string representation
      */
-    public String weave(Object value) {
+    public String weave(@Nullable Object value) {
         if (value == null) {
             return "null";
         }

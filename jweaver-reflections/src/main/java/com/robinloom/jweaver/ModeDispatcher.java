@@ -19,6 +19,7 @@ package com.robinloom.jweaver;
 import com.robinloom.jweaver.inline.InlineWeaver;
 import com.robinloom.jweaver.tree.TreeWeaver;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Default implementation of {@link ReflectionWeaverResolver}.
@@ -56,7 +57,7 @@ public class ModeDispatcher implements ReflectionWeaverResolver {
      * @return a corresponding {@link Weaver} implementation
      */
     @Override
-    public Weaver resolve(Mode mode) {
+    public Weaver resolve(@Nullable Mode mode) {
         return switch (mode) {
             case TREE -> new TreeWeaver();
             case null, default -> new InlineWeaver();

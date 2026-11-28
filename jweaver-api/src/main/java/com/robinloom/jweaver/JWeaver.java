@@ -18,6 +18,7 @@ package com.robinloom.jweaver;
 
 import com.robinloom.jweaver.dictionary.Dictionary;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Central entry point of the JWeaver API.
@@ -54,7 +55,7 @@ public final class JWeaver {
      * @param object the object to generate a string representation for
      * @return a human-readable string representation of the given object
      */
-    public static String weave(Object object) {
+    public static String weave(@Nullable Object object) {
         return weave(object, DEFAULT_MODE);
     }
 
@@ -66,7 +67,7 @@ public final class JWeaver {
      * @param mode the output mode controlling structure and level of detail
      * @return a human-readable string representation of the given object
      */
-    public static String weave(Object object, Mode mode) {
+    public static String weave(@Nullable Object object, Mode mode) {
         WeavingContext ctx = new WeavingContext(mode, Dictionary.getInstance(), ModeDispatcher.getInstance(), true);
         return ctx.weave(object);
     }

@@ -17,6 +17,7 @@
 package com.robinloom.jweaver;
 
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Resolves a {@link Weaver} implementation for a given {@link Mode}.
@@ -40,5 +41,5 @@ public interface ReflectionWeaverResolver {
      * @param mode the output mode
      * @return a corresponding {@link Weaver} implementation
      */
-    Weaver resolve(Mode mode);
+    Weaver resolve(@Nullable Mode mode);
 }

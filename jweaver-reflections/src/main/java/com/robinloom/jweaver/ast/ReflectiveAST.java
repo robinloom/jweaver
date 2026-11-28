@@ -92,7 +92,7 @@ public class ReflectiveAST {
      * @param ctx the weaving context used for value transformation
      * @return the root {@link ReflectiveNode} representing the object
      */
-    public ReflectiveNode build(Object object, WeavingContext ctx) {
+    public ReflectiveNode build(@Nullable Object object, WeavingContext ctx) {
         try {
             if (object == null) {
                 return new PropertyNode("root", "null");
@@ -105,7 +105,7 @@ public class ReflectiveAST {
         }
     }
 
-    private ReflectiveNode toNode(@Nullable String name, Object value, WeavingContext ctx) {
+    private ReflectiveNode toNode(@Nullable String name, @Nullable Object value, WeavingContext ctx) {
         if (value == null) {
             return new PropertyNode(name, "null");
         }
@@ -200,7 +200,7 @@ public class ReflectiveAST {
         Class<?> displayType = TypeNormalizer.normalize(collection.getClass());
 
         if (DeterministicOrder.isUnordered(collection)) {
-            return unorderedSequence(fieldName, collection, Function.identity(), displayType, ctx);
+            return unorderedSequence(fieldName, collection, item -> item, displayType, ctx);
         }
 
         return sequence(fieldName, collection, collection.size(), displayType, ctx);
@@ -275,9 +275,9 @@ public class ReflectiveAST {
     }
 
     private ReflectiveNode unorderedSequence(@Nullable String fieldName, Iterable<?> iterable,
-                                             Function<Object, Object> sortKey,
+                                             Function<Object, @Nullable Object> sortKey,
                                              Class<?> displayType, WeavingContext ctx) {
-        List<Object> items = new ArrayList<>();
+        List<@Nullable Object> items = new ArrayList<>();
         iterable.forEach(items::add);
 
         ReflectiveNode root = new SequenceNode(fieldName, displayType, items.size());

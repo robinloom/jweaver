@@ -17,6 +17,7 @@
 package com.robinloom.jweaver.ast;
 
 import com.robinloom.jweaver.ast.nodes.ReflectiveNode;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -71,7 +72,7 @@ final class DeterministicOrder {
      * @param render  renders an item into a node; only used if the items are
      *                not naturally comparable
      */
-    static void sort(List<Object> items, Function<Object, Object> sortKey,
+    static void sort(List<@Nullable Object> items, Function<Object, @Nullable Object> sortKey,
                      Function<Object, ReflectiveNode> render) {
         if (items.size() > 1 && !sortNaturally(items, sortKey) && items.size() <= MAX_RENDERED_SORT_SIZE) {
             sortByRendering(items, render);
@@ -79,10 +80,11 @@ final class DeterministicOrder {
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private static boolean sortNaturally(List<Object> items, Function<Object, Object> sortKey) {
+    private static boolean sortNaturally(List<@Nullable Object> items,
+                                         Function<Object, @Nullable Object> sortKey) {
         Class<?> type = null;
         for (Object item : items) {
-            Object key = sortKey.apply(item);
+            Object key = keyOf(item, sortKey);
             if (key == null) {
                 continue;
             }
@@ -97,15 +99,19 @@ final class DeterministicOrder {
         }
 
         try {
-            items.sort(Comparator.comparing(sortKey, Comparator.nullsFirst((a, b) -> ((Comparable) a).compareTo(b))));
+            items.sort(Comparator.comparing(item -> keyOf(item, sortKey), Comparator.nullsFirst((a, b) -> ((Comparable) a).compareTo(b))));
             return true;
         } catch (RuntimeException e) {
             return false;
         }
     }
 
-    private static void sortByRendering(List<Object> items, Function<Object, ReflectiveNode> render) {
-        record Keyed(Object item, String key) {}
+    private static @Nullable Object keyOf(@Nullable Object item, Function<Object, @Nullable Object> sortKey) {
+        return item == null ? null : sortKey.apply(item);
+    }
+
+    private static void sortByRendering(List<@Nullable Object> items, Function<Object, ReflectiveNode> render) {
+        record Keyed(@Nullable Object item, String key) {}
 
         List<Keyed> keyed = new ArrayList<>(items.size());
         for (Object item : items) {

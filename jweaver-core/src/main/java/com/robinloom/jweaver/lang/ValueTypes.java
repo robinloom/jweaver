@@ -1,6 +1,7 @@
 package com.robinloom.jweaver.lang;
 
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Currency;
 import java.util.Locale;
@@ -39,7 +40,7 @@ public final class ValueTypes {
      * @param type the type to evaluate (may be {@code null})
      * @return {@code true} if the type is considered a value type, {@code false} otherwise
      */
-    public static boolean isValueType(Class<?> type) {
+    public static boolean isValueType(@Nullable Class<?> type) {
         if (type == null) return false;
 
         if (type.isPrimitive()) return true;

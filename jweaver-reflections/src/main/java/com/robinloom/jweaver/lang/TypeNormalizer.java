@@ -1,6 +1,7 @@
 package com.robinloom.jweaver.lang;
 
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -15,7 +16,7 @@ public final class TypeNormalizer {
      * This avoids leaking JVM-specific implementation classes like
      * ImmutableCollections$List12 or Arrays$ArrayList.
      */
-    public static Class<?> normalize(Class<?> type) {
+    public static Class<?> normalize(@Nullable Class<?> type) {
         if (type == null) {
             return Object.class;
         }
